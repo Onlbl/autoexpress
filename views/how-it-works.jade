@@ -1,0 +1,29 @@
+extends layout
+
+block content
+  section.how-section
+    .container
+      h1.page-title= title
+      p.page-subtitle= subtitle
+
+      //- Кроки
+      .steps-container
+        each step in steps
+          .step-card
+            .step-number= step.number
+            span.step-icon= step.icon
+            h3= step.title
+            p= step.text
+
+  //- FAQ
+  section.faq-section
+    .container
+      h2.section-title Часті запитання
+      .faq-list
+        each item in faq
+          .faq-item
+            button.faq-question(onclick="toggleFaq(this)")
+              span= item.q
+              span.faq-arrow ▼
+            .faq-answer
+              p= item.a

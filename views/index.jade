@@ -1,0 +1,37 @@
+extends layout
+
+block content
+  //- Hero секція
+  section.hero
+    .hero-content
+      h1= hero.heading
+      p.hero-sub= hero.subheading
+      a.btn-primary(href="/catalog")= hero.cta
+      a.btn-secondary(href="/contacts") Залишити заявку
+
+  //- Статистика
+  section.stats
+    .container
+      .stats-grid
+        each stat in stats
+          .stat-card
+            span.stat-value= stat.value
+            span.stat-label= stat.label
+
+  //- Переваги
+  section.advantages
+    .container
+      h2.section-title Чому обирають нас
+      .advantages-grid
+        each adv in advantages
+          .advantage-card
+            span.adv-icon= adv.icon
+            h3= adv.title
+            p= adv.text
+
+  //- Заклик до дії
+  section.cta-section
+    .container
+      h2 Готові знайти своє авто?
+      p Залиште заявку і наш менеджер підбере кращі варіанти за вашим бюджетом
+      a.btn-primary(href="/contacts") Залишити заявку

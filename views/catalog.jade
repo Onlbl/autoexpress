@@ -1,0 +1,41 @@
+extends layout
+
+block content
+  section.catalog-section
+    .container
+      h1.page-title= title
+
+      //- Пошук по каталогу
+      .catalog-search-bar
+        input#catalogSearch(type="text", placeholder="Пошук авто за назвою, категорією, двигуном...", oninput="filterCars(this.value)")
+        button.btn-primary(onclick="filterCars(document.getElementById('catalogSearch').value)") Знайти
+
+      //- Фільтр по категоріях
+      .catalog-filters
+        each cat in categories
+          button.filter-btn(
+            class=(cat === 'Всі' ? 'active' : ''),
+            onclick="filterByCategory(this, '" + cat + "')"
+          )= cat
+
+      //- Сітка авто
+      .cars-grid#carsGrid
+        each car in cars
+          .car-card(data-category=car.category, data-name=car.name.toLowerCase(), data-text=(car.name + ' ' + car.category + ' ' + car.engine + ' ' + car.desc).toLowerCase())
+            img.car-img(src=car.image, alt=car.name)
+            .car-body
+              .car-header
+                h3.car-name= car.name
+                span.car-category= car.category
+              .car-info
+                span 📅 #{car.year}
+                span ⚙️ #{car.engine}
+                span 📏 #{car.mileage}
+                span 🎨 #{car.color}
+              p.car-desc= car.desc
+              .car-footer
+                span.car-price= car.price
+                a.btn-primary(href="/contacts") Замовити
+
+      //- Повідомлення "нічого не знайдено"
+      p#noResults.no-results(style="display:none") Нічого не знайдено. Спробуйте змінити запит.

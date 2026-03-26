@@ -1,0 +1,50 @@
+doctype html
+html(lang="uk")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title= title
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    header.header
+      nav.navbar
+        a.logo(href="/") 🚗 AutoExport USA
+        ul.nav-links
+          li: a(href="/") Головна
+          li: a(href="/catalog") Каталог
+          li: a(href="/how-it-works") Як це працює
+          li: a(href="/contacts") Контакти
+        .nav-search
+          input#globalSearch(type="text", placeholder="Пошук по сайту...", oninput="globalSearch(this.value)")
+
+    main
+      block content
+
+    footer.footer
+      .footer-inner
+        .footer-col
+          h3 🚗 AutoExport USA
+          p Авто з США під ключ. Офіційні аукціони, прозорі умови, надійна доставка.
+        .footer-col
+          h4 Навігація
+          ul
+            li: a(href="/") Головна
+            li: a(href="/catalog") Каталог авто
+            li: a(href="/how-it-works") Як це працює
+            li: a(href="/contacts") Контакти
+        .footer-col
+          h4 Контакти
+          p 📞 +38 (067) 123-45-67
+          p 📧 info@autoexportusa.ua
+          p 📍 м. Київ, вул. Хрещатик, 1
+      .footer-bottom
+        p © 2024 AutoExport USA. Всі права захищені.
+
+    div#searchOverlay.search-overlay(style="display:none")
+      div.search-overlay-inner
+        button.search-close(onclick="closeSearch()") ✕
+        h3 Результати пошуку
+        div#searchResults
+
+    script(src="/js/search.js")
+    script(src="/js/validate.js")

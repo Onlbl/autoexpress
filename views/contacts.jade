@@ -1,0 +1,101 @@
+extends layout
+
+block content
+  section.contacts-section
+    .container
+      h1.page-title= title
+      p.page-subtitle= subtitle
+
+      .contacts-layout
+        //- Контактна інформація
+        .contacts-info
+          h3 Наші контакти
+          each item in info
+            .contact-item
+              span.contact-icon= item.icon
+              div
+                strong= item.label
+                p= item.value
+
+          .map-placeholder
+            p 🗺️ Ми на карті
+            p м. Київ, вул. Хрещатик, 1
+
+        //- Форма
+        .contacts-form-wrap
+          if success
+            .alert-success
+              h3 ✅ Заявку прийнято!
+              p Наш менеджер зв'яжеться з вами протягом 30 хвилин.
+              a.btn-primary(href="/") На головну
+          else
+            if error
+              .alert-error= error
+
+            form#contactForm.contact-form(action="/contacts", method="POST", novalidate)
+              .form-group
+                label(for="name") Ваше ім'я *
+                input#name(
+                  type="text",
+                  name="name",
+                  placeholder="Іван Іваненко",
+                  required,
+                  minlength="2",
+                  value=(formData && formData.name ? formData.name : '')
+                )
+                span.form-error#nameError
+
+              .form-group
+                label(for="phone") Телефон *
+                input#phone(
+                  type="tel",
+                  name="phone",
+                  placeholder="+38 (0XX) XXX-XX-XX",
+                  required,
+                  value=(formData && formData.phone ? formData.phone : '')
+                )
+                span.form-error#phoneError
+
+              .form-group
+                label(for="email") Email *
+                input#email(
+                  type="email",
+                  name="email",
+                  placeholder="ivan@email.com",
+                  required,
+                  value=(formData && formData.email ? formData.email : '')
+                )
+                span.form-error#emailError
+
+              .form-group
+                label(for="bodyType") Тип кузова *
+                select#bodyType(name="bodyType", required)
+                  option(value="") — Оберіть тип —
+                  each type in bodyTypes
+                    option(value=type, selected=(formData && formData.bodyType === type))= type
+                span.form-error#bodyTypeError
+
+              .form-group
+                label(for="budget") Ваш бюджет *
+                select#budget(name="budget", required)
+                  option(value="") — Оберіть бюджет —
+                  each b in budgets
+                    option(value=b, selected=(formData && formData.budget === b))= b
+                span.form-error#budgetError
+
+              .form-group
+                label(for="comment") Коментар
+                textarea#comment(
+                  name="comment",
+                  placeholder="Побажання щодо комплектації, кольору, пробігу...",
+                  rows="4"
+                )= (formData && formData.comment ? formData.comment : '')
+
+              .form-group.form-checkbox
+                input#agree(type="checkbox", name="agree", value="yes", checked=(formData && formData.agree))
+                label(for="agree")
+                  | Я погоджуюсь з
+                  a(href="#") умовами обробки персональних даних
+                span.form-error#agreeError
+
+              button.btn-primary.btn-submit(type="submit", onclick="return validateForm()") Надіслати заявку

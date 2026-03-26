@@ -1,0 +1,17 @@
+{
+  "name": "autoexport-usa",
+  "version": "1.0.0",
+  "description": "Сайт про експорт авто з Америки",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "jade": "^1.11.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}
